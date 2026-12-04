@@ -3043,6 +3043,14 @@ body.dark-mode .btC .og.T-I-J3 {
 /* Compose window: styled by class in dark mode like the inline reply (see
    DARK MODE: COMPOSE DIALOG at the end of the dark section) */
 
+/* dark-mode.js drops the theme for an instant while the browser copies a
+   selection, so copied HTML carries light colors; nothing may animate
+   between the two states */
+body.inbox-reborn-copying,
+body.inbox-reborn-copying * {
+  transition: none !important;
+}
+
 /* =============================================================================
    STANDALONE DARK MODE FOUNDATION
    Dark mode no longer relies on Gmail's own dark theme being enabled. These

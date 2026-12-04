@@ -127,6 +127,35 @@
     document.addEventListener('DOMContentLoaded', watchGoogleWidgets, { once: true });
   }
 
+  // Copy and cut: the browser saves the selection's on-screen colors into the
+  // copied HTML, and pasting that into a compose sends them to the recipient.
+  // In dark mode those are our colors - the dark surface behind everything,
+  // and the black text a message body gets before its invert filter - so a
+  // pasted quote arrived as black text on a dark gray block. While the
+  // browser copies, drop the theme so it saves light mode's colors, the same
+  // as with dark mode off. The page is put back before the next paint (rAF),
+  // so the light frame is never drawn, and transitions are held off until
+  // the dark styles are back so nothing animates.
+  const COPYING_CLASS = 'inbox-reborn-copying';
+  const copyInLightMode = () => {
+    if (!darkEnabled || !document.body?.classList.contains('dark-mode')) return;
+    const body = document.body;
+    body.classList.add(COPYING_CLASS);
+    body.classList.remove('dark-mode');
+    let restored = false;
+    const restore = () => {
+      if (restored) return;
+      restored = true;
+      if (darkEnabled) body.classList.add('dark-mode');
+      getComputedStyle(body).color; // flush styles while transitions are off
+      body.classList.remove(COPYING_CLASS);
+    };
+    requestAnimationFrame(restore);
+    setTimeout(restore, 100); // hidden tabs get no animation frames
+  };
+  document.addEventListener('copy', copyInLightMode, true);
+  document.addEventListener('cut', copyInLightMode, true);
+
   // Apply stored dark-mode setting on page load
   chrome.storage?.local.get('options', ({ options }) => {
     applyDarkMode(!!options && options.darkMode === 'enabled');
