@@ -3,6 +3,12 @@
 All notable changes to the Inbox Reborn theme for Gmail™, grouped by release era.
 PR numbers reference [pull requests on GitHub](https://github.com/team-inbox/inbox-reborn/pulls).
 
+## 2.6.2 — December 2026
+
+- In dark mode, text you copy from an email and paste into a reply no
+  longer sends as black text on a dark gray block. Copied text now keeps
+  light mode's colors, the same as with dark mode off.
+
 ## 2.6.1 — November 2026
 
 - On wide screens with the reading pane on the right, the top toolbar
